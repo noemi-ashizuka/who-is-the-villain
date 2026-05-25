@@ -1,0 +1,27 @@
+<%= link_to deed_path(deed), class: "trending-card" do %>
+  <div class="trending-card__header">
+    <% if deed.user.avatar.attached? %>
+      <%= cl_image_tag deed.user.avatar.key, alt: "avatar", class: "trending-card__avatar" %>
+    <% else %>
+      <span class="trending-card__avatar-icon">💀</span>
+    <% end %>
+    <span class="trending-card__username"><%= deed.user.username %></span>
+  </div>
+
+  <h3 class="trending-card__title"><%= deed.title %></h3>
+  <p class="trending-card__content"><%= truncate(deed.content, length: 90) %></p>
+
+  <div class="trending-card__footer">
+    <% if deed.ai_verdict.present? %>
+      <span class="verdict__badge verdict__badge--<%= verdict_badge_class(deed) %>">
+        <%= deed.ai_verdict %>
+      </span>
+    <% else %>
+      <span></span>
+    <% end %>
+    <div class="trending-card__votes">
+      <span>😊 <%= deed.votes_for.down.where(vote_scope: nil).size %></span>
+      <span>👹 <%= deed.votes_for.up.where(vote_scope: nil).size %></span>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,1 @@
+[   39794ms] [WARNING] The resource http://localhost:3000/assets/application-22c45518a9a3991b08b8db900a4adc57eee0276528eac67416d4192c0b77afcf.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ http://localhost:3000/leaderboard:0

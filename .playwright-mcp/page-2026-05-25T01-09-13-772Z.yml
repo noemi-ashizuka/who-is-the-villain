@@ -1,0 +1,214 @@
+- generic [active] [ref=e83]:
+  - navigation [ref=e84]:
+    - generic [ref=e85]:
+      - link "Am I the Villain?" [ref=e86] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e87]:
+        - list [ref=e88]:
+          - listitem [ref=e89]:
+            - link "Home" [ref=e90] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e91]:
+            - link "Deeds" [ref=e92] [cursor=pointer]:
+              - /url: /deeds
+          - listitem [ref=e93]:
+            - link "Post" [ref=e94] [cursor=pointer]:
+              - /url: /deeds/new
+          - listitem [ref=e95]:
+            - link "Dashboard" [ref=e96] [cursor=pointer]:
+              - /url: /dashboard
+          - listitem [ref=e97]:
+            - link "Leaderboard" [ref=e98] [cursor=pointer]:
+              - /url: /leaderboard
+        - generic [ref=e99]:
+          - generic [ref=e101]:
+            - generic [ref=e102]: 
+            - textbox "Search deeds" [ref=e103]
+            - button "" [ref=e104] [cursor=pointer]:
+              - generic [ref=e105]: 
+          - generic [ref=e106] [cursor=pointer]: 
+          - img "icon of a skull" [ref=e108] [cursor=pointer]
+  - generic [ref=e109]:
+    - generic [ref=e111]:
+      - generic [ref=e114]:
+        - generic [ref=e115]:
+          - img "avatar" [ref=e116]
+          - paragraph [ref=e117]: hollis
+        - heading "I used my girlfriend's savings without asking" [level=5] [ref=e118]
+        - paragraph [ref=e119]: Look, I'm not proud of it. But the situation pushed me to it and I'm not sure anyone else would have acted differently.
+        - generic [ref=e120]:
+          - link "👹 Villain 8" [ref=e121] [cursor=pointer]:
+            - /url: /deeds/1/upvote
+          - link "😇 Saint 2" [ref=e122] [cursor=pointer]:
+            - /url: /deeds/1/downvote
+          - link "🤥 bs 0" [ref=e123] [cursor=pointer]:
+            - /url: /deeds/1/flag
+      - link [ref=e124] [cursor=pointer]:
+        - /url: /deeds/1
+    - generic [ref=e126]:
+      - generic [ref=e129]:
+        - generic [ref=e130]:
+          - img "avatar" [ref=e131]
+          - paragraph [ref=e132]: chuck_boehm
+        - heading "I let my flatmate take the blame for something I did" [level=5] [ref=e133]
+        - paragraph [ref=e134]: Nobody got seriously hurt so I'm struggling to understand why everyone is so upset with me about this.
+        - generic [ref=e135]:
+          - link "👹 Villain 1" [ref=e136] [cursor=pointer]:
+            - /url: /deeds/2/upvote
+          - link "😇 Saint 0" [ref=e137] [cursor=pointer]:
+            - /url: /deeds/2/downvote
+          - link "🤥 bs 0" [ref=e138] [cursor=pointer]:
+            - /url: /deeds/2/flag
+      - link [ref=e139] [cursor=pointer]:
+        - /url: /deeds/2
+    - generic [ref=e141]:
+      - generic [ref=e144]:
+        - generic [ref=e145]:
+          - img "avatar" [ref=e146]
+          - paragraph [ref=e147]: ellyn
+        - heading "I didn't invite my dad to my graduation" [level=5] [ref=e148]
+        - paragraph [ref=e149]: Honestly I'd been holding this in for years and it just came out. I regret the timing more than anything.
+        - generic [ref=e150]:
+          - link "👹 Villain 8" [ref=e151] [cursor=pointer]:
+            - /url: /deeds/3/upvote
+          - link "😇 Saint 1" [ref=e152] [cursor=pointer]:
+            - /url: /deeds/3/downvote
+          - link "🤥 bs 1" [ref=e153] [cursor=pointer]:
+            - /url: /deeds/3/flag
+      - link [ref=e154] [cursor=pointer]:
+        - /url: /deeds/3
+    - generic [ref=e156]:
+      - generic [ref=e159]:
+        - generic [ref=e160]:
+          - img "avatar" [ref=e161]
+          - paragraph [ref=e162]: timmy_hermiston
+        - heading "I took credit for my colleague's work in a big meeting" [level=5] [ref=e163]
+        - paragraph [ref=e164]: I tried to justify it to myself for a while but deep down I think I knew it wasn't right. Still did it though.
+        - generic [ref=e165]:
+          - link "👹 Villain 2" [ref=e166] [cursor=pointer]:
+            - /url: /deeds/4/upvote
+          - link "😇 Saint 2" [ref=e167] [cursor=pointer]:
+            - /url: /deeds/4/downvote
+          - link "🤥 bs 0" [ref=e168] [cursor=pointer]:
+            - /url: /deeds/4/flag
+      - link [ref=e169] [cursor=pointer]:
+        - /url: /deeds/4
+    - generic [ref=e171]:
+      - generic [ref=e174]:
+        - generic [ref=e175]:
+          - img "avatar" [ref=e176]
+          - paragraph [ref=e177]: timmy_hermiston
+        - heading "I told my sister her baby is ugly" [level=5] [ref=e178]
+        - paragraph [ref=e179]: My friends are split down the middle on this one. Half say I'm totally in the wrong, the other half have my back.
+        - generic [ref=e180]:
+          - link "👹 Villain 4" [ref=e181] [cursor=pointer]:
+            - /url: /deeds/5/upvote
+          - link "😇 Saint 1" [ref=e182] [cursor=pointer]:
+            - /url: /deeds/5/downvote
+          - link "🤥 bs 0" [ref=e183] [cursor=pointer]:
+            - /url: /deeds/5/flag
+      - link [ref=e184] [cursor=pointer]:
+        - /url: /deeds/5
+    - generic [ref=e186]:
+      - generic [ref=e189]:
+        - generic [ref=e190]:
+          - img "avatar" [ref=e191]
+          - paragraph [ref=e192]: leopoldo
+        - heading "I skipped my best friend's wedding for a concert" [level=5] [ref=e193]
+        - paragraph [ref=e194]: Everyone in my life is telling me I went too far but I genuinely don't see what the big deal is. Am I missing something?
+        - generic [ref=e195]:
+          - link "👹 Villain 8" [ref=e196] [cursor=pointer]:
+            - /url: /deeds/6/upvote
+          - link "😇 Saint 1" [ref=e197] [cursor=pointer]:
+            - /url: /deeds/6/downvote
+          - link "🤥 bs 1" [ref=e198] [cursor=pointer]:
+            - /url: /deeds/6/flag
+      - link [ref=e199] [cursor=pointer]:
+        - /url: /deeds/6
+    - generic [ref=e201]:
+      - generic [ref=e204]:
+        - generic [ref=e205]:
+          - img "avatar" [ref=e206]
+          - paragraph [ref=e207]: rod
+        - heading "I ate my roommate's last bit of food during a snowstorm" [level=5] [ref=e208]
+        - paragraph [ref=e209]: Everyone in my life is telling me I went too far but I genuinely don't see what the big deal is. Am I missing something?
+        - generic [ref=e210]:
+          - link "👹 Villain 8" [ref=e211] [cursor=pointer]:
+            - /url: /deeds/7/upvote
+          - link "😇 Saint 1" [ref=e212] [cursor=pointer]:
+            - /url: /deeds/7/downvote
+          - link "🤥 bs 1" [ref=e213] [cursor=pointer]:
+            - /url: /deeds/7/flag
+      - link [ref=e214] [cursor=pointer]:
+        - /url: /deeds/7
+    - generic [ref=e216]:
+      - generic [ref=e219]:
+        - generic [ref=e220]:
+          - img "avatar" [ref=e221]
+          - paragraph [ref=e222]: leopoldo
+        - heading "I ate my roommate's last bit of food during a snowstorm" [level=5] [ref=e223]
+        - paragraph [ref=e224]: Everyone in my life is telling me I went too far but I genuinely don't see what the big deal is. Am I missing something?
+        - generic [ref=e225]:
+          - link "👹 Villain 8" [ref=e226] [cursor=pointer]:
+            - /url: /deeds/8/upvote
+          - link "😇 Saint 0" [ref=e227] [cursor=pointer]:
+            - /url: /deeds/8/downvote
+          - link "🤥 bs 2" [ref=e228] [cursor=pointer]:
+            - /url: /deeds/8/flag
+      - link [ref=e229] [cursor=pointer]:
+        - /url: /deeds/8
+    - generic [ref=e231]:
+      - generic [ref=e234]:
+        - generic [ref=e235]:
+          - img "avatar" [ref=e236]
+          - paragraph [ref=e237]: shelby_spencer
+        - heading "I ate my roommate's last bit of food during a snowstorm" [level=5] [ref=e238]
+        - paragraph [ref=e239]: Nobody got seriously hurt so I'm struggling to understand why everyone is so upset with me about this.
+        - generic [ref=e240]:
+          - link "👹 Villain 8" [ref=e241] [cursor=pointer]:
+            - /url: /deeds/10/upvote
+          - link "😇 Saint 1" [ref=e242] [cursor=pointer]:
+            - /url: /deeds/10/downvote
+          - link "🤥 bs 1" [ref=e243] [cursor=pointer]:
+            - /url: /deeds/10/flag
+      - link [ref=e244] [cursor=pointer]:
+        - /url: /deeds/10
+    - generic [ref=e246]:
+      - link "X" [ref=e247] [cursor=pointer]:
+        - /url: /deeds/11
+      - generic [ref=e250]:
+        - generic [ref=e251]:
+          - generic [ref=e252]: 
+          - paragraph
+        - heading "I stole candy from a child" [level=5] [ref=e253]
+        - paragraph [ref=e254]: My little cousin had a lot of candy leftover from Halloween hidden in my room. He forgot about it and I ate it. He still didn't ask for it, but I feel bad. I decided to replace it with new candy and not telling him I ate it.
+        - generic [ref=e255]:
+          - link "👹 Villain 0" [ref=e256] [cursor=pointer]:
+            - /url: /deeds/11/upvote
+          - link "😇 Saint 0" [ref=e257] [cursor=pointer]:
+            - /url: /deeds/11/downvote
+          - link "🤥 bs 0" [ref=e258] [cursor=pointer]:
+            - /url: /deeds/11/flag
+      - link [ref=e259] [cursor=pointer]:
+        - /url: /deeds/11
+    - generic [ref=e261]:
+      - link "X" [ref=e262] [cursor=pointer]:
+        - /url: /deeds/9
+      - generic [ref=e265]:
+        - generic [ref=e266]:
+          - generic [ref=e267]: 
+          - paragraph
+        - heading "I didn't invite my dad to my graduation" [level=5] [ref=e268]
+        - paragraph [ref=e269]: I'm not a bad person. I just had a bad moment. Those are different things, right?
+        - generic [ref=e270]:
+          - link "👹 Villain 8" [ref=e271] [cursor=pointer]:
+            - /url: /deeds/9/upvote
+          - link "😇 Saint 1" [ref=e272] [cursor=pointer]:
+            - /url: /deeds/9/downvote
+          - link "🤥 bs 1" [ref=e273] [cursor=pointer]:
+            - /url: /deeds/9/flag
+      - link [ref=e274] [cursor=pointer]:
+        - /url: /deeds/9
+  - alert [ref=e275]:
+    - button "Close" [ref=e276] [cursor=pointer]
+    - text: Signed in successfully.

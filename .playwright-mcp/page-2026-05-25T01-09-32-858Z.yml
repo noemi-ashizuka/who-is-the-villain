@@ -1,0 +1,52 @@
+- generic [active] [ref=e91]:
+  - navigation [ref=e92]:
+    - generic [ref=e93]:
+      - link "Am I the Villain?" [ref=e94] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e95]:
+        - list [ref=e96]:
+          - listitem [ref=e97]:
+            - link "Home" [ref=e98] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e99]:
+            - link "Deeds" [ref=e100] [cursor=pointer]:
+              - /url: /deeds
+          - listitem [ref=e101]:
+            - link "Post" [ref=e102] [cursor=pointer]:
+              - /url: /deeds/new
+          - listitem [ref=e103]:
+            - link "Dashboard" [ref=e104] [cursor=pointer]:
+              - /url: /dashboard
+          - listitem [ref=e105]:
+            - link "Leaderboard" [ref=e106] [cursor=pointer]:
+              - /url: /leaderboard
+        - generic [ref=e107]:
+          - generic [ref=e109]:
+            - generic [ref=e110]: 
+            - textbox "Search deeds" [ref=e111]
+            - button "" [ref=e112] [cursor=pointer]:
+              - generic [ref=e113]: 
+          - generic [ref=e114] [cursor=pointer]: 
+          - img "icon of a skull" [ref=e116] [cursor=pointer]
+  - generic [ref=e117]:
+    - generic [ref=e119]:
+      - generic [ref=e122]:
+        - generic [ref=e123]:
+          - img "avatar" [ref=e124]
+          - paragraph [ref=e125]: hollis
+        - heading "I used my girlfriend's savings without asking" [level=5] [ref=e126]
+        - paragraph [ref=e127]: Look, I'm not proud of it. But the situation pushed me to it and I'm not sure anyone else would have acted differently.
+        - generic [ref=e128]:
+          - link "👹 Villain 8" [ref=e129] [cursor=pointer]:
+            - /url: /deeds/1/upvote
+          - link "😇 Saint 2" [ref=e130] [cursor=pointer]:
+            - /url: /deeds/1/downvote
+          - link "🤥 bs 0" [ref=e131] [cursor=pointer]:
+            - /url: /deeds/1/flag
+      - link [ref=e132] [cursor=pointer]:
+        - /url: /deeds/1
+    - generic [ref=e133]:
+      - paragraph [ref=e136]:
+        - text: Villain score
+        - generic [ref=e137]: 80/100
+      - paragraph [ref=e140]: You had a moment of spectacular selfishness. It happens. The question is what you do next.

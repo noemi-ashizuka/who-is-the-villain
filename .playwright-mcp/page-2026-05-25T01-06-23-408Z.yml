@@ -1,0 +1,92 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - link "Am I the Villain?" [ref=e4] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e5]:
+        - list [ref=e6]:
+          - listitem [ref=e7]:
+            - link "Home" [ref=e8] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e9]:
+            - link "Deeds" [ref=e10] [cursor=pointer]:
+              - /url: /deeds
+          - listitem [ref=e11]:
+            - link "Leaderboard" [ref=e12] [cursor=pointer]:
+              - /url: /leaderboard
+        - generic [ref=e13]:
+          - generic [ref=e15]:
+            - generic [ref=e16]: 
+            - textbox "Search deeds" [ref=e17]
+            - button "" [ref=e18] [cursor=pointer]:
+              - generic [ref=e19]: 
+          - generic [ref=e20] [cursor=pointer]: 
+          - link "Log in" [ref=e21] [cursor=pointer]:
+            - /url: /users/sign_in
+  - generic [ref=e22]:
+    - generic [ref=e23]:
+      - generic [ref=e24]: AI verdict · community votes
+      - heading "Are you a saint or a total disaster?" [level=1] [ref=e25]
+      - paragraph [ref=e26]: Submit your most questionable life choices, get an instant AI verdict, and let the community decide your fate.
+      - generic [ref=e27]:
+        - link "Post a deed" [ref=e28] [cursor=pointer]:
+          - /url: /deeds/new
+        - link "Browse all deeds" [ref=e29] [cursor=pointer]:
+          - /url: /deeds
+    - generic [ref=e30]:
+      - generic [ref=e31]:
+        - generic [ref=e32]: "11"
+        - generic [ref=e33]: Deeds confessed
+      - generic [ref=e34]:
+        - generic [ref=e35]: 36%
+        - generic [ref=e36]: Convicted villains
+      - generic [ref=e37]:
+        - generic [ref=e38]: "7"
+        - generic [ref=e39]: Saints among us
+    - generic [ref=e40]:
+      - generic [ref=e41]:
+        - heading "Trending Villainies" [level=2] [ref=e42]: Trending Villainies
+        - link "See all →" [ref=e44] [cursor=pointer]:
+          - /url: /deeds
+      - generic [ref=e45]:
+        - link "avatar hollis I used my girlfriend's savings without asking Look, I'm not proud of it. But the situation pushed me to it and I'm not sure anyone el... 😊 2 👹 8" [ref=e46] [cursor=pointer]:
+          - /url: /deeds/1
+          - generic [ref=e47]:
+            - img "avatar" [ref=e48]
+            - generic [ref=e49]: hollis
+          - heading "I used my girlfriend's savings without asking" [level=3] [ref=e50]
+          - paragraph [ref=e51]: Look, I'm not proud of it. But the situation pushed me to it and I'm not sure anyone el...
+          - generic [ref=e53]:
+            - generic [ref=e54]: 😊 2
+            - generic [ref=e55]: 👹 8
+        - link "💀 I didn't invite my dad to my graduation I'm not a bad person. I just had a bad moment. Those are different things, right? 😊 1 👹 8" [ref=e56] [cursor=pointer]:
+          - /url: /deeds/9
+          - generic [ref=e58]: 💀
+          - heading "I didn't invite my dad to my graduation" [level=3] [ref=e59]
+          - paragraph [ref=e60]: I'm not a bad person. I just had a bad moment. Those are different things, right?
+          - generic [ref=e62]:
+            - generic [ref=e63]: 😊 1
+            - generic [ref=e64]: 👹 8
+        - link "avatar shelby_spencer I ate my roommate's last bit of food during a snowstorm Nobody got seriously hurt so I'm struggling to understand why everyone is so upset with... 😊 1 👹 8" [ref=e65] [cursor=pointer]:
+          - /url: /deeds/10
+          - generic [ref=e66]:
+            - img "avatar" [ref=e67]
+            - generic [ref=e68]: shelby_spencer
+          - heading "I ate my roommate's last bit of food during a snowstorm" [level=3] [ref=e69]
+          - paragraph [ref=e70]: Nobody got seriously hurt so I'm struggling to understand why everyone is so upset with...
+          - generic [ref=e72]:
+            - generic [ref=e73]: 😊 1
+            - generic [ref=e74]: 👹 8
+    - link "🔥 Deed of the day I used my girlfriend's savings without asking Posted by hollis · 10 votes You had a moment of spectacular selfishness. It happens. The question is what you do next. VILLAIN SCORE 80" [ref=e75] [cursor=pointer]:
+      - /url: /deeds/1
+      - generic [ref=e76]:
+        - generic [ref=e77]: 🔥 Deed of the day
+        - heading "I used my girlfriend's savings without asking" [level=3] [ref=e78]
+        - paragraph [ref=e79]:
+          - text: Posted by
+          - strong [ref=e80]: hollis
+          - text: · 10 votes
+        - paragraph [ref=e82]: You had a moment of spectacular selfishness. It happens. The question is what you do next.
+      - generic [ref=e83]:
+        - generic [ref=e84]: VILLAIN SCORE
+        - generic [ref=e85]: "80"

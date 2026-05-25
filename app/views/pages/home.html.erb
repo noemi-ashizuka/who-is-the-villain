@@ -1,23 +1,82 @@
 <div class="main-container">
+
+  <%# ── Hero ──────────────────────────────────────────────────────────────── %>
   <div class="hero-card">
-    <h1 class="hero-card__title">Are you a saint or a total disaster?</h1>
-    <p class="hero-card__description">Submit your most questionalbe life choices, get an instant verdict
-      from our AI chatbot, and let the community vote on your conscience.
+    <div class="hero-card__badge">AI verdict · community votes</div>
+    <h1 class="hero-card__title">
+      Are you a saint or a <span class="hero-card__title-accent">total disaster?</span>
+    </h1>
+    <p class="hero-card__description">
+      Submit your most questionable life choices, get an instant AI verdict,
+      and let the community decide your fate.
     </p>
     <div class="hero-card__actions">
-      <%= link_to "Post a Deed", new_deed_path, class: "hero-card__action-link hero-card__action-link--primary" %>
-      <%= link_to "Browse Other Deeds", deeds_path, class: "hero-card__action-link hero-card__action-link--secondary" %>
+      <%= link_to "Post a deed", new_deed_path, class: "hero-card__action-link hero-card__action-link--primary" %>
+      <%= link_to "Browse all deeds", deeds_path, class: "hero-card__action-link hero-card__action-link--secondary" %>
     </div>
   </div>
 
-  <div class="trending-section">
-    <h2 class="trending-section__header">Trending Villainies</h2>
-    <div class="trending-section__container">
-      <div class="deeds-grid">
-        <% @deeds.each do |deed| %>
-          <%= render 'shared/deed_cards', deed: deed %>
-        <% end %>
-      </div>
+  <%# ── Stats ─────────────────────────────────────────────────────────────── %>
+  <div class="stats-section">
+    <div class="stats-card">
+      <div class="stats-card__number"><%= number_with_delimiter(@total_deeds) %></div>
+      <div class="stats-card__label">Deeds confessed</div>
+    </div>
+    <div class="stats-card">
+      <div class="stats-card__number"><%= @villain_percentage %>%</div>
+      <div class="stats-card__label">Convicted villains</div>
+    </div>
+    <div class="stats-card">
+      <div class="stats-card__number"><%= number_with_delimiter(@saints_count) %></div>
+      <div class="stats-card__label">Saints among us</div>
     </div>
   </div>
+
+  <%# ── Trending Villainies ────────────────────────────────────────────────── %>
+  <div class="trending-section">
+    <div class="trending-section__header-row">
+      <h2 class="trending-section__header">
+        <span class="trending-section__dot"></span>
+        Trending Villainies
+      </h2>
+      <%= link_to deeds_path, class: "trending-section__see-all" do %>
+        See all &rarr;
+      <% end %>
+    </div>
+    <div class="deeds-grid">
+      <% @deeds.each do |deed| %>
+        <%= render 'pages/trending_card', deed: deed %>
+      <% end %>
+    </div>
+  </div>
+
+  <%# ── Deed of the Day ────────────────────────────────────────────────────── %>
+  <% if @deed_of_the_day %>
+    <%= link_to deed_path(@deed_of_the_day), class: "deed-of-day" do %>
+      <div class="deed-of-day__content">
+        <span class="deed-of-day__badge">🔥 Deed of the day</span>
+        <h3 class="deed-of-day__title"><%= @deed_of_the_day.title %></h3>
+        <p class="deed-of-day__meta">
+          Posted by <strong><%= @deed_of_the_day.user.username %></strong>
+          &middot;
+          <%= number_with_delimiter(@deed_of_the_day.votes_for.where(vote_scope: nil).size) %> votes
+        </p>
+        <div class="deed-of-day__bottom">
+          <% if @deed_of_the_day.ai_verdict.present? %>
+            <span class="verdict__badge verdict__badge--<%= verdict_badge_class(@deed_of_the_day) %>">
+              <%= @deed_of_the_day.ai_verdict %>
+            </span>
+          <% end %>
+          <% if @deed_of_the_day.summary.present? %>
+            <p class="deed-of-day__summary"><%= @deed_of_the_day.summary %></p>
+          <% end %>
+        </div>
+      </div>
+      <div class="deed-of-day__score-box">
+        <span class="deed-of-day__score-label">VILLAIN SCORE</span>
+        <span class="deed-of-day__score-number"><%= @deed_of_the_day.villain_score %></span>
+      </div>
+    <% end %>
+  <% end %>
+
 </div>

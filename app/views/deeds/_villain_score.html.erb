@@ -1,0 +1,17 @@
+<% score     = deed.villain_score.to_i %>
+<% score_pct = score == -1 ? 0 : score %>
+<% flagged   = score == -1 %>
+
+<p class="form-label" style="margin-top: 16px;">
+  Villain score
+  <span class="verdict__score" style="color: #F23022;">
+    <%= flagged ? "Flagged" : "#{score}/100" %>
+  </span>
+</p>
+
+<div class="score-bar"
+     data-controller="score-bar"
+     data-score-bar-score-value="<%= score_pct %>"
+     data-score-bar-flagged-value="<%= flagged %>">
+  <div class="score-bar__fill" data-score-bar-target="fill"></div>
+</div>

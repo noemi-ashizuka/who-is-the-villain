@@ -9,16 +9,10 @@
     <%= @deed.ai_verdict %>
   </div>
 
-  <%# Score bar %>
-  <% score = @deed.villain_score.to_i %>
-  <% score_pct = score == -1 ? 0 : score %>
-
-  <p class="form-label" style="margin-top: 16px;">
-    Villain score
-    <span class="verdict__score" style="float:right; color: #F23022;">
-      <%= score == -1 ? "Flagged" : "#{score}/100" %>
-    </span>
-  </p>
+  <%# Score bar — wrapped with a stable ID so Turbo Streams can replace it %>
+  <div id="<%= dom_id(@deed, :villain_score) %>">
+    <%= render "deeds/villain_score", deed: @deed %>
+  </div>
 
   <p>
     <%= @deed.summary %>

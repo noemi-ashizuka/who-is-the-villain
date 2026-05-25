@@ -1,3 +1,7 @@
+<%= turbo_stream.replace dom_id(@deed, :villain_score) do %>
+  <%= render "deeds/villain_score", deed: @deed %>
+<% end %>
+
 <%= turbo_stream.append "messages" do %>
   <%= render "messages/message", message: @message %>
   <%= render "messages/message", message: @assistant_message %>

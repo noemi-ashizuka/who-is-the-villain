@@ -2,16 +2,42 @@
 @import '../config/fonts';
 
 /* Landing Page Styles */
-/* BEM Methodology: Block__Element--Modifier */
 
-/* Hero Section */
+// ── Main Container ────────────────────────────────────────────────────────────
+
+.main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+
+  @media (min-width: 768px) {
+    padding: 3rem 2rem;
+  }
+}
+
+// ── Hero Section ──────────────────────────────────────────────────────────────
+
 .hero-card {
   background: $bg-white;
-  border-radius: 12px;
-  padding: 3rem 2rem;
+  border-radius: 16px;
+  padding: 3.5rem 2rem;
   text-align: center;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: $accent-yellow;
+    color: $text-primary;
+    font-family: $font-primary;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+  }
 
   &__title {
     font-family: $font-display;
@@ -20,6 +46,10 @@
     color: $text-primary;
     margin-bottom: 1rem;
     line-height: $line-height-tight;
+  }
+
+  &__title-accent {
+    color: $primary-purple-light;
   }
 
   &__description {
@@ -52,63 +82,120 @@
     transition: all 0.2s ease;
 
     &--primary {
-      background: $primary-purple;
+      background: $text-primary;
       color: $text-white;
 
       &:hover {
         background: $primary-purple-dark;
         transform: translateY(-1px);
         box-shadow: 0 4px 12px rgba(61, 39, 102, 0.2);
+        color: $text-white;
       }
     }
 
     &--secondary {
-      background: $accent-yellow;
+      background: transparent;
       color: $text-primary;
+      border: 1.5px solid $text-primary;
 
       &:hover {
-        background: $accent-yellow-hover;
+        background: $bg-light-gray;
         transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(244, 208, 63, 0.3);
+        color: $text-primary;
       }
     }
   }
 }
 
-/* Trending Section */
+// ── Stats Section ─────────────────────────────────────────────────────────────
+
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stats-card {
+  background: $primary-purple;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+
+  &__number {
+    font-family: $font-display;
+    font-size: $font-size-4xl;
+    font-weight: $font-weight-bold;
+    color: $accent-yellow;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  &__label {
+    font-family: $font-primary;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: rgba(255, 255, 255, 0.75);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
+
+// ── Trending Section ──────────────────────────────────────────────────────────
+
 .trending-section {
   margin-bottom: 2rem;
 
+  &__header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
   &__header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
     font-family: $font-display;
     font-size: $font-size-2xl;
     font-weight: $font-weight-bold;
     color: $text-white;
-    margin-bottom: 1.5rem;
+    margin: 0;
   }
 
-  &__container {
-    background: $bg-light-gray;
-    padding: 2rem;
-    border-radius: 12px;
+  &__dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: $accent-yellow;
+    flex-shrink: 0;
+  }
+
+  &__see-all {
+    font-family: $font-primary;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: $text-white;
+    }
   }
 }
 
-/* Main Container */
-.main-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
+// ── Deed Cards Grid ───────────────────────────────────────────────────────────
 
-  @media (min-width: 768px) {
-    padding: 3rem 2rem;
-  }
-}
-
-/* Deed Cards Grid */
 .deeds-grid {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
 
   @media (min-width: 768px) {
     grid-template-columns: repeat(2, 1fr);
@@ -116,5 +203,198 @@
 
   @media (min-width: 1024px) {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// ── Trending Card ─────────────────────────────────────────────────────────────
+
+.trending-card {
+  display: flex;
+  flex-direction: column;
+  background: $bg-white;
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  text-decoration: none;
+  color: $text-primary;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    color: $text-primary;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+  }
+
+  &__avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &__avatar-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  &__username {
+    font-family: $font-primary;
+    font-size: $font-size-sm;
+    color: $text-secondary;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: $font-size-base;
+    font-weight: $font-weight-bold;
+    color: $text-primary;
+    margin-bottom: 0.5rem;
+    line-height: $line-height-tight;
+  }
+
+  &__content {
+    font-family: $font-primary;
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    line-height: $line-height-relaxed;
+    flex-grow: 1;
+    margin-bottom: 1rem;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+
+    .verdict__badge {
+      margin-bottom: 0;
+      font-size: $font-size-xs;
+    }
+  }
+
+  &__votes {
+    display: flex;
+    gap: 0.75rem;
+    font-family: $font-primary;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $text-secondary;
+    margin-left: auto;
+  }
+}
+
+// ── Deed of the Day ───────────────────────────────────────────────────────────
+
+.deed-of-day {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background: $bg-white;
+  border-radius: 16px;
+  padding: 2rem;
+  text-decoration: none;
+  color: $text-primary;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    color: $text-primary;
+  }
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__badge {
+    display: inline-block;
+    background: $accent-yellow;
+    color: $text-primary;
+    font-family: $font-primary;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $text-primary;
+    margin-bottom: 0.5rem;
+    line-height: $line-height-tight;
+  }
+
+  &__meta {
+    font-family: $font-primary;
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    margin-bottom: 0.85rem;
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    .verdict__badge { margin-bottom: 0; }
+  }
+
+  &__summary {
+    font-family: $font-primary;
+    font-size: $font-size-sm;
+    color: $text-secondary;
+    margin: 0;
+  }
+
+  &__score-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fce8e8;
+    border-radius: 12px;
+    padding: 1.25rem 2rem;
+    flex-shrink: 0;
+    text-align: center;
+    min-width: 120px;
+  }
+
+  &__score-label {
+    font-family: $font-primary;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    color: $verdict-villain-text;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.25rem;
+  }
+
+  &__score-number {
+    font-family: $font-display;
+    font-size: $font-size-5xl;
+    font-weight: $font-weight-bold;
+    color: $verdict-villain-text;
+    line-height: 1;
   }
 }

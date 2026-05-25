@@ -1,1 +1,149 @@
-<h1>Leaderboard</h1>
+<div class="main-container">
+
+  <%# ── Header ─────────────────────────────────────────────────────────────── %>
+  <div class="leaderboard-header">
+    <h1 class="leaderboard-header__title">Hall of Infamy</h1>
+    <p class="leaderboard-header__subtitle">
+      The community's most convicted villains, ranked by total villain votes.
+    </p>
+  </div>
+
+  <%# ── Empty State ─────────────────────────────────────────────────────────── %>
+  <% if @leaderboard.empty? %>
+    <div class="leaderboard-empty">
+      <span class="leaderboard-empty__icon">👼</span>
+      <p class="leaderboard-empty__text">No villains yet. Be the first to earn the title.</p>
+    </div>
+
+  <%# ── Ranked List ─────────────────────────────────────────────────────────── %>
+  <% else %>
+    <%# ── Podium (top 3) ───────────────────────────────────────────────────── %>
+    <% top3 = @leaderboard.first(3) %>
+    <% if top3.any? %>
+      <div class="podium">
+
+        <%# We render in visual order: 2nd (left), 1st (centre), 3rd (right).
+            When fewer than 3 entries exist we skip missing positions gracefully. -%>
+        <% podium_order = [
+             top3.find { |e| e[:rank] == 2 },
+             top3.find { |e| e[:rank] == 1 },
+             top3.find { |e| e[:rank] == 3 }
+           ].compact %>
+
+        <% podium_order.each do |entry| %>
+          <div class="podium__column podium__column--rank<%= entry[:rank] %>">
+
+            <%# Crown / Medal above the avatar -%>
+            <div class="podium__crown">
+              <% if entry[:rank] == 1 %>
+                <span class="podium__crown-icon">👑</span>
+              <% elsif entry[:rank] == 2 %>
+                <span class="podium__crown-icon">🥈</span>
+              <% else %>
+                <span class="podium__crown-icon">🥉</span>
+              <% end %>
+            </div>
+
+            <%# Avatar -%>
+            <div class="podium__avatar-wrap">
+              <% if entry[:user].avatar.attached? %>
+                <%= cl_image_tag entry[:user].avatar.key,
+                      alt: "#{entry[:user].username} avatar",
+                      class: "podium__avatar" %>
+              <% else %>
+                <span class="podium__avatar-fallback">💀</span>
+              <% end %>
+            </div>
+
+            <%# Username -%>
+            <span class="podium__username"><%= entry[:user].username.presence || "anonymous" %></span>
+
+            <%# Villain vote count — the hero number -%>
+            <div class="podium__score">
+              <span class="podium__score-value"><%= number_with_delimiter(entry[:villain_votes]) %></span>
+              <span class="podium__score-label">👹 villain votes</span>
+            </div>
+
+            <%# Most notorious deed -%>
+            <% if entry[:top_deed] %>
+              <%= link_to deed_path(entry[:top_deed]), class: "podium__deed" do %>
+                <span class="podium__deed-label">Most notorious</span>
+                <span class="podium__deed-title"><%= truncate(entry[:top_deed].title, length: 50) %></span>
+                <% if entry[:top_deed].ai_verdict.present? %>
+                  <span class="verdict__badge verdict__badge--<%= verdict_badge_class(entry[:top_deed]) %>">
+                    <%= entry[:top_deed].ai_verdict %>
+                  </span>
+                <% end %>
+              <% end %>
+            <% end %>
+
+            <%# Podium block (the physical step) -%>
+            <div class="podium__block">
+              <span class="podium__block-rank">#<%= entry[:rank] %></span>
+            </div>
+
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <%# ── Rest of the list (rank 4+) ──────────────────────────────────────── %>
+    <% rest = @leaderboard.select { |e| e[:rank] > 3 } %>
+    <% if rest.any? %>
+      <ol class="leaderboard-list">
+        <% rest.each do |entry| %>
+          <li class="leaderboard-row">
+
+            <%# Rank -%>
+            <div class="leaderboard-row__rank">
+              <span class="leaderboard-row__number">#<%= entry[:rank] %></span>
+            </div>
+
+            <%# User identity -%>
+            <div class="leaderboard-row__user">
+              <% if entry[:user].avatar.attached? %>
+                <%= cl_image_tag entry[:user].avatar.key,
+                      alt: "#{entry[:user].username} avatar",
+                      class: "leaderboard-row__avatar" %>
+              <% else %>
+                <span class="leaderboard-row__avatar-icon">💀</span>
+              <% end %>
+              <span class="leaderboard-row__username"><%= entry[:user].username.presence || "anonymous" %></span>
+            </div>
+
+            <%# Stats -%>
+            <div class="leaderboard-row__stats">
+              <div class="leaderboard-stat leaderboard-stat--villain">
+                <span class="leaderboard-stat__value"><%= number_with_delimiter(entry[:villain_votes]) %></span>
+                <span class="leaderboard-stat__label">👹 villain</span>
+              </div>
+              <div class="leaderboard-stat leaderboard-stat--saint">
+                <span class="leaderboard-stat__value"><%= number_with_delimiter(entry[:saint_votes]) %></span>
+                <span class="leaderboard-stat__label">😊 saint</span>
+              </div>
+              <div class="leaderboard-stat leaderboard-stat--deeds">
+                <span class="leaderboard-stat__value"><%= entry[:deed_count] %></span>
+                <span class="leaderboard-stat__label">deeds</span>
+              </div>
+            </div>
+
+            <%# Most notorious deed snippet -%>
+            <% if entry[:top_deed] %>
+              <%= link_to deed_path(entry[:top_deed]), class: "leaderboard-row__deed" do %>
+                <span class="leaderboard-row__deed-label">Most notorious</span>
+                <span class="leaderboard-row__deed-title"><%= truncate(entry[:top_deed].title, length: 60) %></span>
+                <% if entry[:top_deed].ai_verdict.present? %>
+                  <span class="verdict__badge verdict__badge--<%= verdict_badge_class(entry[:top_deed]) %>">
+                    <%= entry[:top_deed].ai_verdict %>
+                  </span>
+                <% end %>
+              <% end %>
+            <% end %>
+
+          </li>
+        <% end %>
+      </ol>
+    <% end %>
+  <% end %>
+
+</div>

@@ -1,0 +1,48 @@
+- generic [ref=e86]:
+  - navigation [ref=e87]:
+    - generic [ref=e88]:
+      - link "Am I the Villain?" [ref=e89] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e90]:
+        - list [ref=e91]:
+          - listitem [ref=e92]:
+            - link "Home" [ref=e93] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e94]:
+            - link "Deeds" [ref=e95] [cursor=pointer]:
+              - /url: /deeds
+          - listitem [ref=e96]:
+            - link "Leaderboard" [ref=e97] [cursor=pointer]:
+              - /url: /leaderboard
+        - generic [ref=e98]:
+          - generic [ref=e100]:
+            - generic [ref=e101]: 
+            - textbox "Search deeds" [ref=e102]
+            - button "" [ref=e103] [cursor=pointer]:
+              - generic [ref=e104]: 
+          - generic [ref=e105] [cursor=pointer]: 
+          - link "Log in" [ref=e106] [cursor=pointer]:
+            - /url: /users/sign_in
+  - heading "Log in" [level=2] [ref=e107]
+  - generic [ref=e108]:
+    - generic [ref=e109]:
+      - generic [ref=e110]:
+        - generic [ref=e111]: Email
+        - textbox "Email" [active] [ref=e112]
+      - generic [ref=e113]:
+        - generic [ref=e114]: Password
+        - textbox "Password" [ref=e115]
+      - group [ref=e116]:
+        - generic [ref=e117]:
+          - checkbox "Remember me" [ref=e118]
+          - generic [ref=e119]: Remember me
+    - button "Log in" [ref=e121] [cursor=pointer]
+  - paragraph [ref=e122]:
+    - link "Sign up" [ref=e123] [cursor=pointer]:
+      - /url: /users/sign_up
+  - paragraph [ref=e124]:
+    - link "Forgot your password?" [ref=e125] [cursor=pointer]:
+      - /url: /users/password/new
+  - alert [ref=e126]:
+    - button "Close" [ref=e127] [cursor=pointer]
+    - text: You need to sign in or sign up before continuing.
